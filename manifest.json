@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Pinpoint",
+  "version": "0.1.0",
+  "description": "Annotate UI problems and export AI-ready fix prompts",
+  "permissions": ["storage", "activeTab", "scripting", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-picker": {
+      "suggested_key": { "default": "Alt+Shift+S", "mac": "Alt+Shift+S" },
+      "description": "Toggle element picker"
+    },
+    "toggle-sidebar": {
+      "suggested_key": { "default": "Alt+Shift+P", "mac": "Alt+Shift+P" },
+      "description": "Toggle sidebar"
+    }
+  },
+  "action": {
+    "default_icon": { "32": "public/icons/icon32.png" }
+  },
+  "icons": { "32": "public/icons/icon32.png", "128": "public/icons/icon128.png" }
+}
